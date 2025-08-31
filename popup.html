@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>YouTube Time Manager</title>
+  <style>
+    body {
+      font-family: system-ui, Arial, sans-serif;
+      margin: 12px;
+      width: 340px;
+      background: #fafafa;
+      color: #222;
+    }
+
+    h1 {
+      font-size: 18px;
+      margin: 0 0 8px;
+      text-align: center;
+      color: #cc0000;
+    }
+
+    #videoMeta {
+      font-size: 13px;
+      color: #555;
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section {
+      background: #fff;
+      border: 1px solid #ddd;
+      border-radius: 8px;
+      padding: 10px;
+      margin-bottom: 12px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      margin-bottom: 4px;
+      font-weight: 500;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      padding: 6px 8px;
+      font-size: 13px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+
+    button {
+      background: #cc0000;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-left: 6px;
+    }
+
+    button:hover {
+      background: #e62117;
+    }
+
+    button:disabled {
+      background: #999;
+      cursor: not-allowed;
+    }
+
+    #savedList {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      max-height: 160px;
+      overflow-y: auto;
+    }
+
+    #savedList li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      padding: 6px 8px;
+      border-bottom: 1px solid #eee;
+    }
+
+    #savedList li:last-child {
+      border-bottom: none;
+    }
+
+    #savedList li .text {
+      flex-grow: 1;
+      margin-right: 8px;
+      word-break: break-word;
+    }
+
+    #savedList li button {
+      padding: 3px 6px;
+      font-size: 12px;
+      margin-left: 4px;
+      border-radius: 4px;
+    }
+
+    #clearAll {
+      display: block;
+      margin: 10px auto 0;
+      background: #444;
+    }
+
+    #clearAll:hover {
+      background: #000;
+    }
+
+    footer {
+      text-align: center;
+      font-size: 11px;
+      margin-top: 8px;
+      color: #666;
+    }
+
+    footer a {
+      color: #666;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>YouTube Time Manager</h1>
+  <div id="videoMeta">Loading video info...</div>
+
+  <!-- Retry Section (hidden initially) -->
+  <div id="errorSection" class="section" style="display:none; text-align:center;">
+    <p style="font-size:13px; margin-bottom:8px;">Could not connect to YouTube page.<button id="retryConnect" style="background-color: transparent;">🔄</button></p>
+    
+  </div>
+
+  <div class="section">
+    <label for="labelInput">Save Current Time</label>
+    <div style="display: flex; align-items: center;">
+      <input type="text" id="labelInput" placeholder="Optional label (e.g. Intro)">
+      <button id="saveTime">Save</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label for="jumpInput">Jump to Time</label>
+    <div style="display: flex; align-items: center;">
+      <input type="text" id="jumpInput" placeholder="e.g. 1d 2:30 or 12:34">
+      <button id="jumpTime">Jump</button>
+    </div>
+  </div>
+
+  <div class="section">
+    <label>Saved Times:</label>
+    <ul id="savedList"></ul>
+    <button id="clearAll">Clear All</button>
+  </div>
+
+  <footer>
+    <div style="text-align:center; font-size:12px; margin-top:8px;">
+  <a href="https://YOUR-PRIVACY-PAGE-URL" target="_blank">About & Privacy</a>
+</div>
+
+  </footer>
+
+  <script src="popup.js"></script>
+</body>
+</html>
